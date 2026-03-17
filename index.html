@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neo Living Australia — Monthly Team Conference March 2026</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #0f2040;
+    --navy-light: #162d52;
+    --accent: #1e6fd9;
+    --accent-bright: #3b8ef5;
+    --white: #ffffff;
+    --white-dim: rgba(255,255,255,0.7);
+    --white-faint: rgba(255,255,255,0.15);
+    --green: #22c55e;
+    --green-dim: rgba(34,197,94,0.15);
+    --orange: #f59e0b;
+    --orange-dim: rgba(245,158,11,0.15);
+    --red: #ef4444;
+    --red-dim: rgba(239,68,68,0.15);
+    --gold: #fbbf24;
+  }
+
+  html, body {
+    width: 100%; height: 100%;
+    background: var(--navy);
+    font-family: -apple-system, 'SF Pro Display', 'Segoe UI', system-ui, sans-serif;
+    color: var(--white);
+    overflow: hidden;
+    user-select: none;
+  }
+
+  /* SLIDESHOW CONTAINER */
+  #deck {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 80px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+    background: var(--navy);
+    overflow: hidden;
+  }
+
+  .slide.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  /* Background grid decoration */
+  .slide::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(30,111,217,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(30,111,217,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  /* Corner accent */
+  .slide::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg, transparent, var(--accent), transparent);
+    opacity: 0.6;
+  }
+
+  /* NAVIGATION */
+  #nav {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    z-index: 100;
+    background: rgba(15,32,64,0.9);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--white-faint);
+    border-radius: 40px;
+    padding: 10px 24px;
+  }
+
+  .nav-btn {
+    width: 36px; height: 36px;
+    border: none;
+    background: var(--white-faint);
+    border-radius: 50%;
+    color: var(--white);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s, transform 0.15s;
+    font-size: 14px;
+  }
+
+  .nav-btn:hover { background: var(--accent); transform: scale(1.1); }
+  .nav-btn:disabled { opacity: 0.3; cursor: default; transform: none; }
+
+  #counter {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--white-dim);
+    min-width: 48px;
+    text-align: center;
+    letter-spacing: 1px;
+  }
+
+  /* LOGO WATERMARK */
+  #logo-mark {
+    position: fixed;
+    top: 24px;
+    right: 32px;
+    font-size: 12px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.2);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    z-index: 100;
+  }
+
+  /* ── SLIDE 1 — TITLE ── */
+  .slide-title {
+    text-align: center;
+    gap: 0;
+  }
+
+  .title-eyebrow {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent-bright);
+    margin-bottom: 28px;
+    opacity: 0.9;
+  }
+
+  .title-main {
+    font-size: clamp(52px, 7vw, 88px);
+    font-weight: 800;
+    line-height: 1.05;
+    background: linear-gradient(135deg, #ffffff 0%, #a8c8ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 24px;
+    letter-spacing: -2px;
+  }
+
+  .title-sub {
+    font-size: clamp(18px, 2.2vw, 26px);
+    color: var(--white-dim);
+    font-weight: 400;
+    margin-bottom: 60px;
+    letter-spacing: 0.5px;
+  }
+
+  .title-divider {
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    margin: 0 auto 48px;
+    border-radius: 2px;
+  }
+
+  .title-date-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--white-faint);
+    border: 1px solid rgba(59,142,245,0.3);
+    border-radius: 30px;
+    padding: 10px 24px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--accent-bright);
+    letter-spacing: 1px;
+  }
+
+  /* ── SLIDE HEADER ── */
+  .slide-header {
+    text-align: center;
+    margin-bottom: 40px;
+    width: 100%;
+    flex-shrink: 0;
+  }
+
+  .slide-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent-bright);
+    margin-bottom: 10px;
+    opacity: 0.8;
+  }
+
+  .slide-heading {
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    color: var(--white);
+  }
+
+  .slide-heading .accent { color: var(--accent-bright); }
+
+  .heading-rule {
+    width: 60px;
+    height: 3px;
+    background: var(--accent);
+    margin: 14px auto 0;
+    border-radius: 2px;
+  }
+
+  /* ── SLIDE 2 — AGENDA ── */
+  .agenda-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    max-width: 640px;
+  }
+
+  .agenda-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: var(--white-faint);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 16px 24px;
+    transition: border-color 0.2s;
+  }
+
+  .agenda-item:hover { border-color: rgba(59,142,245,0.4); }
+
+  .agenda-num {
+    width: 32px; height: 32px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .agenda-text {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--white);
+  }
+
+  /* ── SLIDE 3 — PYRAMID ── */
+  .pyramid-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    max-width: 780px;
+  }
+
+  .pyramid-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .pyramid-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-radius: 10px;
+    padding: 12px 20px;
+    border: 1px solid rgba(255,255,255,0.1);
+    position: relative;
+    transition: transform 0.2s;
+  }
+
+  .pyramid-block:hover { transform: scale(1.02); }
+
+  .pyramid-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.65;
+    margin-bottom: 4px;
+  }
+
+  .pyramid-text {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--white);
+  }
+
+  /* Row widths create pyramid effect */
+  .pyr-1 { width: 200px; background: linear-gradient(135deg, rgba(251,191,36,0.25), rgba(245,158,11,0.15)); border-color: rgba(251,191,36,0.4); }
+  .pyr-2 { width: 320px; background: linear-gradient(135deg, rgba(59,142,245,0.2), rgba(30,111,217,0.1)); border-color: rgba(59,142,245,0.35); }
+  .pyr-3 { width: 460px; background: linear-gradient(135deg, rgba(99,102,241,0.2), rgba(79,70,229,0.1)); border-color: rgba(99,102,241,0.35); }
+  .pyr-4 { width: 580px; background: linear-gradient(135deg, rgba(34,197,94,0.15), rgba(22,163,74,0.1)); border-color: rgba(34,197,94,0.3); }
+  .pyr-5 { width: 720px; background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03)); border-color: rgba(255,255,255,0.15); }
+
+  .pyr-1 .pyramid-label { color: var(--gold); }
+  .pyr-2 .pyramid-label { color: var(--accent-bright); }
+  .pyr-3 .pyramid-label { color: #a78bfa; }
+  .pyr-4 .pyramid-label { color: var(--green); }
+  .pyr-5 .pyramid-label { color: var(--white-dim); }
+
+  /* ── SLIDE 4 — PILLARS ── */
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    width: 100%;
+    max-width: 1100px;
+  }
+
+  .pillar-card {
+    background: var(--navy-light);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform 0.2s;
+  }
+
+  .pillar-card:hover { transform: translateY(-4px); }
+
+  .pillar-card.gap-card {
+    border-color: rgba(245,158,11,0.5);
+    background: linear-gradient(160deg, rgba(245,158,11,0.12), var(--navy-light));
+    box-shadow: 0 0 24px rgba(245,158,11,0.12);
+  }
+
+  .pillar-icon {
+    font-size: 28px;
+    margin-bottom: 4px;
+  }
+
+  .pillar-title {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .pillar-owner {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    display: inline-block;
+    width: fit-content;
+  }
+
+  .owner-normal {
+    background: rgba(59,142,245,0.2);
+    color: var(--accent-bright);
+    border: 1px solid rgba(59,142,245,0.3);
+  }
+
+  .owner-gap {
+    background: rgba(245,158,11,0.2);
+    color: var(--orange);
+    border: 1px solid rgba(245,158,11,0.4);
+    animation: pulse-orange 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-orange {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(245,158,11,0.3); }
+    50% { box-shadow: 0 0 0 5px rgba(245,158,11,0); }
+  }
+
+  .pillar-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  .pillar-items li {
+    font-size: 13px;
+    color: var(--white-dim);
+    padding-left: 14px;
+    position: relative;
+    line-height: 1.4;
+  }
+
+  .pillar-items li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: rgba(255,255,255,0.25);
+    font-size: 11px;
+  }
+
+  /* ── SLIDES 5 & 6 — WORKING / PAIN POINTS ── */
+  .items-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    width: 100%;
+    max-width: 900px;
+  }
+
+  .item-chip {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.4;
+    transition: transform 0.15s;
+  }
+
+  .item-chip:hover { transform: scale(1.01); }
+
+  .item-chip.green {
+    background: var(--green-dim);
+    border-color: rgba(34,197,94,0.25);
+    color: #d1fae5;
+  }
+
+  .item-chip.red {
+    background: var(--red-dim);
+    border-color: rgba(239,68,68,0.3);
+    color: #fee2e2;
+  }
+
+  .item-chip.orange {
+    background: var(--orange-dim);
+    border-color: rgba(245,158,11,0.3);
+    color: #fef3c7;
+  }
+
+  .chip-icon {
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── SLIDE 7 — ACTIONS ── */
+  .actions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    max-width: 820px;
+  }
+
+  .action-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 20px;
+    background: var(--navy-light);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 16px 22px;
+    transition: border-color 0.2s;
+  }
+
+  .action-row:hover { border-color: rgba(59,142,245,0.3); }
+
+  .action-text {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--white);
+  }
+
+  .action-owner {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .owner-decide {
+    background: rgba(245,158,11,0.2);
+    color: var(--orange);
+    border: 1px solid rgba(245,158,11,0.35);
+  }
+
+  .owner-assign {
+    background: rgba(59,142,245,0.2);
+    color: var(--accent-bright);
+    border: 1px solid rgba(59,142,245,0.3);
+  }
+
+  .owner-urgent {
+    background: rgba(239,68,68,0.2);
+    color: #fca5a5;
+    border: 1px solid rgba(239,68,68,0.3);
+  }
+
+  /* ── SLIDE 8 — CHINA TRIP ── */
+  .trip-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    width: 100%;
+    max-width: 860px;
+  }
+
+  .trip-card {
+    background: var(--navy-light);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 24px;
+  }
+
+  .trip-card.highlight {
+    border-color: rgba(59,142,245,0.4);
+    background: linear-gradient(135deg, rgba(30,111,217,0.15), var(--navy-light));
+    grid-column: 1 / -1;
+  }
+
+  .trip-card-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent-bright);
+    margin-bottom: 12px;
+    opacity: 0.8;
+  }
+
+  .trip-dates {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .trip-sub {
+    font-size: 14px;
+    color: var(--white-dim);
+  }
+
+  .trip-checklist {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .trip-checklist li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    color: var(--white-dim);
+  }
+
+  .trip-checklist li::before {
+    content: '⚡';
+    font-size: 14px;
+  }
+
+  /* ── SLIDE 9 — THE ASK ── */
+  .ask-center {
+    text-align: center;
+    max-width: 700px;
+  }
+
+  .ask-quote {
+    font-size: clamp(26px, 3.5vw, 42px);
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--white);
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+  }
+
+  .ask-quote .highlight-word {
+    background: linear-gradient(135deg, var(--gold), var(--orange));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .ask-instruction {
+    font-size: 16px;
+    color: var(--white-dim);
+    line-height: 1.7;
+    margin-bottom: 40px;
+  }
+
+  .ask-team-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  .team-pill {
+    background: var(--white-faint);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 30px;
+    padding: 8px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--white-dim);
+    letter-spacing: 0.5px;
+  }
+
+  /* ── SLIDE 10 — CLOSE ── */
+  .close-wrap {
+    text-align: center;
+    position: relative;
+  }
+
+  .close-tagline {
+    font-size: clamp(28px, 4vw, 54px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, #ffffff 30%, #a8c8ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 28px;
+  }
+
+  .close-sub {
+    font-size: 18px;
+    color: var(--accent-bright);
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 50px;
+    opacity: 0.9;
+  }
+
+  .close-pillars {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 50px;
+  }
+
+  .close-pill {
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .cp-marketing { background: rgba(245,158,11,0.2); border: 1px solid rgba(245,158,11,0.4); color: var(--orange); }
+  .cp-sales     { background: rgba(59,142,245,0.2); border: 1px solid rgba(59,142,245,0.4); color: var(--accent-bright); }
+  .cp-ops       { background: rgba(34,197,94,0.15); border: 1px solid rgba(34,197,94,0.35); color: #6ee7b7; }
+  .cp-admin     { background: rgba(168,85,247,0.15); border: 1px solid rgba(168,85,247,0.3); color: #d8b4fe; }
+
+  .close-date {
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* GLOW CIRCLE on close */
+  .glow-orb {
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(30,111,217,0.15) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .slide { padding: 40px 32px; }
+    .pillars-grid { grid-template-columns: repeat(2, 1fr); }
+    .items-grid { grid-template-columns: 1fr; }
+    .trip-grid { grid-template-columns: 1fr; }
+    .trip-card.highlight { grid-column: auto; }
+    .pyr-1 { width: 140px; }
+    .pyr-2 { width: 240px; }
+    .pyr-3 { width: 340px; }
+    .pyr-4 { width: 440px; }
+    .pyr-5 { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div id="logo-mark">Neo Living AU</div>
+
+<div id="deck">
+
+  <!-- ═══════════════════════════════════ SLIDE 1 — TITLE ═══════════════════════════════════ -->
+  <div class="slide slide-title active">
+    <div class="title-eyebrow">Monthly Team Conference</div>
+    <div class="title-main">Neo Living<br>Australia</div>
+    <div class="title-sub">Monthly Team Conference</div>
+    <div class="title-divider"></div>
+    <div class="title-date-badge">
+      <span>📅</span>
+      <span>March 2026</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ SLIDE 2 — AGENDA ═══════════════════════════════════ -->
+  <div class="slide">
+    <div class="slide-header">
+      <div class="slide-label">Today's Session</div>
+      <div class="slide-heading">Agenda</div>
+      <div class="heading-rule"></div>
+    </div>
+    <div class="agenda-list">
+      <div class="agenda-item">
+        <div class="agenda-num">1</div>
+        <div class="agenda-text">Where we've come from</div>
+      </div>
+      <div class="agenda-item">
+        <div class="agenda-num">2</div>
+        <div class="agenda-text">The 4 Pillars</div>
+      </div>
+      <div class="agenda-item">
+        <div class="agenda-num">3</div>
+        <div class="agenda-text">What's working</div>
+      </div>
+      <div class="agenda-item">
+        <div class="agenda-num">4</div>
+        <div class="agenda-text">Pain points — resolved vs open</div>
+      </div>
+      <div class="agenda-item">
+        <div class="agenda-num">5</div>
+        <div class="agenda-text">The path forward</div>
+      </div>
+      <div class="agenda-item">
+        <div class="agenda-num">6</div>
+        <div class="agenda-text">Actions out of today</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ SLIDE 3 — STRATEGY ═══════════════════════════════════ -->
+  <div class="slide">
+    <div class="slide-header">
+      <div class="slide-label">The Strategy</div>
+      <div class="slide-heading">Our <span class="accent">Blueprint</span></div>
+      <div class="heading-rule"></div>
+    </div>
+    <div class="pyramid-wrap">
+      <div class="pyramid-row">
+        <div class="pyramid-block pyr-1">
+          <div class="pyramid-label">Mission</div>
+          <div class="pyramid-text">Build a profitable, scalable modular home business</div>
+        </div>
+      </div>
+      <div class="pyramid-row">
+        <div class="pyramid-block pyr-2">
+          <div class="pyramid-label">Vision</div>
+          <div class="pyramid-text">Redefine living — multi-million dollar company, multiple locations</div>
+        </div>
+      </div>
+      <div class="pyramid-row">
+        <div class="pyramid-block pyr-3">
+          <div class="pyramid-label">Strategic Intent</div>
+          <div class="pyramid-text">Refine processes · reduce inefficiencies · decide with metrics</div>
+        </div>
+      </div>
+      <div class="pyramid-row">
+        <div class="pyramid-block pyr-4">
+          <div class="pyramid-label">Values</div>
+          <div class="pyramid-text">Engineering excellence and efficiency</div>
+        </div>
+      </div>
+      <div class="pyramid-row">
+        <div class="pyramid-block pyr-5">
+          <div class="pyramid-label">Enablers</div>
+          <div class="pyramid-text">Our team &nbsp;·&nbsp; CRM &nbsp;·&nbsp; Engineering mindset &nbsp;·&nbsp; China supply chain</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ SLIDE 4 — PILLARS ═══════════════════════════════════ -->
+  <div class="slide">
+    <div class="slide-header">
+      <div class="slide-label">How We're Structured</div>
+      <div class="slide-heading">The 4 <span class="accent">Pillars</span></div>
+      <div class="heading-rule"></div>
+    </div>
+    <div class="pillars-grid">
+
+      <!-- MARKETING — GAP -->
+      <div class="pillar-card gap-card">
+        <div class="pillar-icon">📣</div>
+        <div class="pillar-title" style="color: var(--orange);">Marketing</div>
+        <span class="pillar-owner owner-gap">⚠ No owner — gap to fill</span>
+        <ul class="pillar-items">
+          <li>Content creation</li>
+          <li>Paid ads</li>
+          <li>Social media</li>
+          <li>SEO &amp; Google</li>
+        </ul>
+      </div>
+
+      <!-- SALES -->
+      <div class="pillar-card">
+        <div class="pillar-icon">🏠</div>
+        <div class="pillar-title" style="color: var(--accent-bright);">Sales</div>
+        <span class="pillar-owner owner-normal">Jackson</span>
+        <ul class="pillar-items">
+          <li>Showroom</li>
+          <li>Lead management</li>
+          <li>Handover to ops</li>
+        </ul>
+      </div>
+
+      <!-- OPERATIONS -->
+      <div class="pillar-card">
+        <div class="pillar-icon">⚙️</div>
+        <div class="pillar-title" style="color: #6ee7b7;">Operations</div>
+        <span class="pillar-owner owner-normal">Ethan</span>
+        <ul class="pillar-items">
+          <li>Engineering</li>
+          <li>Approvals</li>
+          <li>Manufacturing</li>
+          <li>Client comms</li>
+          <li>Installation</li>
+        </ul>
+      </div>
+
+      <!-- ADMIN -->
+      <div class="pillar-card">
+        <div class="pillar-icon">📋</div>
+        <div class="pillar-title" style="color: #d8b4fe;">Admin</div>
+        <span class="pillar-owner owner-normal">Leo + Marcus + A Firm</span>
+        <ul class="pillar-items">
+          <li>Delivery &amp; crane</li>
+          <li>Trades</li>
+          <li>Cashflow</li>
+          <li>Compliance</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ SLIDE 5 — WHAT'S WORKING ═══════════════════════════════════ -->
+  <div class="slide">
+    <div class="slide-header">
+      <div class="slide-label">Green Lights</div>
+      <div class="slide-heading">What's <span class="accent">Working</span> ✅</div>
+      <div class="heading-rule"></div>
+    </div>
+    <div class="items-grid">
+      <div class="item-chip green">
+        <span class="chip-icon">✅</span>
+        <span>Client comms — Ethan now owns it</span>
+      </div>
+      <div class="item-chip green">
+        <span class="chip-icon">✅</span>
+        <span>Class 1A certification path is clearer</span>
+      </div>
+      <div class="item-chip green">
+        <span class="chip-icon">✅</span>
+        <span>David in China reviewing Dunn's drawings</span>
+      </div>
+      <div class="item-chip green">
+        <span class="chip-icon">✅</span>
+        <span>Portal usage improving</span>
+      </div>
+      <div class="item-chip green">
+        <span class="chip-icon">✅</span>
+        <span>Team structure — roles defined</span>
+      </div>
+      <div class="item-chip green">
+        <span class="chip-icon">✅</span>
+        <span>Installer network growing (Dylan + Aaron)</span>
+      </div>
+      <div class="item-chip green">
+        <span class="chip-icon">✅</span>
+        <span>Wingspace Melbourne launched 🚀</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ SLIDE 6 — PAIN POINTS ═══════════════════════════════════ -->
+  <div class="slide">
+    <div class="slide-header">
+      <div class="slide-label">Open Issues</div>
+      <div class="slide-heading">Pain Points: <span style="color: var(--red);">Still Open</span> 🔴</div>
+      <div class="heading-rule" style="background: var(--red);"></div>
+    </div>
+    <div class="items-grid">
+      <div class="item-chip orange">
+        <span class="chip-icon">⚠️</span>
+        <span>No marketing owner — biggest gap</span>
+      </div>
+      <div class="item-chip red">
+        <span class="chip-icon">🔴</span>
+        <span>Elizabeth/Active delay — blocking stage payments &amp; cashflow</span>
+      </div>
+      <div class="item-chip red">
+        <span class="chip-icon">🚨</span>
+        <span>Window cert AS 2047 — QBCC already called (urgent)</span>
+      </div>
+      <div class="item-chip orange">
+        <span class="chip-icon">⚠️</span>
+        <span>Showroom yard too small</span>
+      </div>
+      <div class="item-chip orange">
+        <span class="chip-icon">⚠️</span>
+        <span>No interior photos for sales</span>
+      </div>
+      <div class="item-chip orange">
+        <span class="chip-icon">⚠️</span>
+        <span>No signage on construction sites</span>
+      </div>
+      <div class="item-chip orange">
+        <span class="chip-icon">⚠️</span>
+        <span>Centralised file storage — nothing yet</span>
+      </div>
+      <div class="item-chip orange">
+        <span class="chip-icon">⚠️</span>
+        <span>Ethan onboarding not fully complete</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ SLIDE 7 — ACTIONS ═══════════════════════════════════ -->
+  <div class="slide">
+    <div class="slide-header">
+      <div class="slide-label">Decisions Today</div>
+      <div class="slide-heading">Actions <span class="accent">Out of Today</span></div>
+      <div class="heading-rule"></div>
+    </div>
+    <div class="actions-list">
+      <div class="action-row">
+        <div class="action-text">🎯 Marketing owner — who? (interim until Kane proven)</div>
+        <span class="action-owner owner-decide">Decide in room</span>
+      </div>
+      <div class="action-row">
+        <div class="action-text">⚡ Elizabeth/Active — Dunn + Ethan resolve decision notice this week</div>
+        <span class="action-owner owner-urgent">This week</span>
+      </div>
+      <div class="action-row">
+        <div class="action-text">🪧 Site signs — assign to Ethan, order this week</div>
+        <span class="action-owner owner-assign">Ethan</span>
+      </div>
+      <div class="action-row">
+        <div class="action-text">📸 Photo shoot — assign date and person responsible</div>
+        <span class="action-owner owner-decide">Assign today</span>
+      </div>
+      <div class="action-row">
+        <div class="action-text">🗂 File storage solution — assign owner</div>
+        <span class="action-owner owner-decide">Assign today</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ SLIDE 8 — CHINA TRIP ═══════════════════════════════════ -->
+  <div class="slide">
+    <div class="slide-header">
+      <div class="slide-label">Upcoming</div>
+      <div class="slide-heading">China <span class="accent">Trip</span> 🇨🇳</div>
+      <div class="heading-rule"></div>
+    </div>
+    <div class="trip-grid">
+      <div class="trip-card highlight">
+        <div class="trip-card-label">Travel Details</div>
+        <div class="trip-dates">13 April → 23 April 2026</div>
+        <div class="trip-sub">Leo + Marcus &nbsp;·&nbsp; Factory visit — Qingdao (New Top China)</div>
+      </div>
+      <div class="trip-card">
+        <div class="trip-card-label">Must resolve before departure</div>
+        <ul class="trip-checklist">
+          <li>Window certifications (AS 2047)</li>
+          <li>Rock wool panel certifications</li>
+          <li>SOP documentation complete</li>
+        </ul>
+      </div>
+      <div class="trip-card">
+        <div class="trip-card-label">Factory Agenda</div>
+        <ul class="trip-checklist">
+          <li>Quality inspection — current builds</li>
+          <li>Certification evidence review</li>
+          <li>Supply chain discussions</li>
+          <li>Process documentation</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ SLIDE 9 — THE ASK ═══════════════════════════════════ -->
+  <div class="slide">
+    <div class="slide-header">
+      <div class="slide-label">Open Floor</div>
+      <div class="slide-heading">The <span class="accent">Ask</span></div>
+      <div class="heading-rule"></div>
+    </div>
+    <div class="ask-center">
+      <div class="ask-quote">
+        "What's the <span class="highlight-word">ONE thing</span> still slowing you down the most?"
+      </div>
+      <div class="ask-instruction">
+        Go around the room — each person names one thing.<br>
+        These become our action items for April.
+      </div>
+      <div class="ask-team-row">
+        <span class="team-pill">Leo</span>
+        <span class="team-pill">Marcus</span>
+        <span class="team-pill">Jackson</span>
+        <span class="team-pill">Ethan</span>
+        <span class="team-pill">Dunn</span>
+        <span class="team-pill">David</span>
+        <span class="team-pill">Ben</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ SLIDE 10 — CLOSE ═══════════════════════════════════ -->
+  <div class="slide">
+    <div class="close-wrap">
+      <div class="glow-orb"></div>
+      <div class="close-tagline">
+        We're building something great.<br>Let's own our pillars.
+      </div>
+      <div class="close-sub">Neo Living Australia</div>
+      <div class="close-pillars">
+        <span class="close-pill cp-marketing">Marketing</span>
+        <span class="close-pill cp-sales">Sales</span>
+        <span class="close-pill cp-ops">Operations</span>
+        <span class="close-pill cp-admin">Admin</span>
+      </div>
+      <div class="close-date">March 2026 &nbsp;·&nbsp; Monthly Team Conference</div>
+    </div>
+  </div>
+
+</div><!-- /deck -->
+
+<!-- NAVIGATION BAR -->
+<div id="nav">
+  <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)" disabled>&#8592;</button>
+  <span id="counter">1 / 10</span>
+  <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">&#8594;</button>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const total  = slides.length;
+  let   cur    = 0;
+
+  function showSlide(n) {
+    slides[cur].classList.remove('active');
+    cur = Math.max(0, Math.min(n, total - 1));
+    slides[cur].classList.add('active');
+    document.getElementById('counter').textContent = (cur + 1) + ' / ' + total;
+    document.getElementById('prevBtn').disabled = cur === 0;
+    document.getElementById('nextBtn').disabled = cur === total - 1;
+  }
+
+  function changeSlide(dir) { showSlide(cur + dir); }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ')  changeSlide(1);
+    if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   changeSlide(-1);
+    if (e.key === 'Home') showSlide(0);
+    if (e.key === 'End')  showSlide(total - 1);
+  });
+
+  // Touch/swipe support
+  let touchStartX = 0;
+  document.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].clientX; });
+  document.addEventListener('touchend',   e => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 50) changeSlide(dx < 0 ? 1 : -1);
+  });
+</script>
+</body>
+</html>
